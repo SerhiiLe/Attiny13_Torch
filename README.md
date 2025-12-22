@@ -111,7 +111,7 @@ Low=3A , Hi=FF (AVRDUDE  -U lfuse:w:0x3A:m  -U hfuse:w:0xFF:m) (LOCKBIT=FF)
 
 ## PS.
 
-Готовая настольная лампа. Пристёгнута к пакетикам аккумулятора от ноутбука, после того как этот ауумулятор для ноутбука умер.
+Готовая настольная лампа. Пристёгнута к пакетикам аккумулятора от ноутбука, после того как этот ауумулятор для ноутбука умер. (после "смерти" он имеет 40% ёмкости и высокое внутреннее сопротивление)
 
 [![Схема](https://github.com/SerhiiLe/Attiny13_Torch/blob/main/Lamp-N-ch-4v.jpg)](https://github.com/SerhiiLe/Attiny13_Torch/blob/main/Lamp-N-ch-4v.jpg)
 [![Лампа](https://github.com/SerhiiLe/Attiny13_Torch/blob/main/My-Lamp.jpg)](https://github.com/SerhiiLe/Attiny13_Torch/blob/main/My-Lamp.jpg)
