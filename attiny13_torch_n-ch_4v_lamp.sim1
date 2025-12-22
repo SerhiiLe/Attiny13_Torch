@@ -34,7 +34,7 @@
 
 <item itemtype="Led" CircId="Led-94" mainComp="false" Show_id="false" Show_Val="false" Pos="96,-184" rotation="90" hflip="1" vflip="1" label="Led-94" idLabPos="-16,-24" labelrot="0" valLabPos="-16,20" valLabRot="0" Color="White" Grounded="false" Threshold="3.2 V" MaxCurrent="60 mA" Resistance="0.6 Ω" />
 
-<item itemtype="Mosfet" CircId="Mosfet-111" mainComp="false" Show_id="true" Show_Val="false" Pos="-244,-188" rotation="90" hflip="-1" vflip="1" label="AO3400A" idLabPos="17.4664,17.0758" labelrot="-90" valLabPos="-16,20" valLabRot="0" P_Channel="false" Depletion="false" RDSon="1 Ω" Threshold="3 V" />
+<item itemtype="Mosfet" CircId="Mosfet-111" mainComp="false" Show_id="true" Show_Val="false" Pos="-244,-188" rotation="90" hflip="1" vflip="1" label="AO3400A" idLabPos="18.0289,22.1382" labelrot="-90" valLabPos="-16,20" valLabRot="0" P_Channel="false" Depletion="false" RDSon="1 Ω" Threshold="3 V" />
 
 <item itemtype="Ground" CircId="Ground-112" mainComp="false" Show_id="false" Show_Val="false" Pos="-208,-152" rotation="0" hflip="1" vflip="1" label="Ground-112" idLabPos="-16,8" labelrot="0" valLabPos="-16,20" valLabRot="0" />
 
@@ -102,10 +102,6 @@
 
 <item itemtype="Connector" uid="Connector-337" startpinid="Node-110-2" endpinid="BJT-82-collector" pointList="24,-212,24,-120" />
 
-<item itemtype="Connector" uid="Connector-338" startpinid="Battery-75-rPin" endpinid="Mosfet-111-Dren" pointList="-288,-196,-288,-180,-260,-180" />
-
-<item itemtype="Connector" uid="Connector-339" startpinid="Mosfet-111-Sour" endpinid="Ground-112-Gnd" pointList="-228,-180,-208,-180,-208,-168" />
-
 <item itemtype="Connector" uid="Connector-341" startpinid="Node-113-1" endpinid="Node-114-1" pointList="-244,-236,-164,-236,-164,-212" />
 
 <item itemtype="Connector" uid="Connector-342" startpinid="Mosfet-111-Gate" endpinid="Node-113-0" pointList="-244,-204,-244,-236" />
@@ -155,5 +151,9 @@
 <item itemtype="Connector" uid="Connector-399" startpinid="Resistor-23-rPin" endpinid="Node-132-0" pointList="-260,-120,-244,-120" />
 
 <item itemtype="Connector" uid="Connector-400" startpinid="Node-132-2" endpinid="Resistor-19-lPin" pointList="-244,-120,-228,-120" />
+
+<item itemtype="Connector" uid="Connector-401" startpinid="Battery-75-rPin" endpinid="Mosfet-111-Sour" pointList="-288,-196,-288,-180,-260,-180" />
+
+<item itemtype="Connector" uid="Connector-403" startpinid="Mosfet-111-Dren" endpinid="Ground-112-Gnd" pointList="-228,-180,-208,-180,-208,-168" />
 
 </circuit>
