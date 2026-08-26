@@ -5,7 +5,7 @@
  собрал всё в кучу для себя Сергей Лебеденко
 */
 #include <avr/io.h>
-#include <util/delay.h>
+// #include <util/delay.h>
 #include <avr/interrupt.h>
 // #include <avr/eeprom.h>
 #include <avr/sleep.h>      // здесь описаны режимы сна
@@ -17,9 +17,9 @@ unsigned int t=0;
 #define USE_STARTUP_BLINK 1 // Моргать светодиодом при включении: 0 - нет, 1 - да
 #define BTN_CLICK_DELAY 300 // продолжительность корткого нажатия в ms, всё что дольше будет считаться зажатой кнопкой
 #define BTN_PRESS_DELAY 750 // промежутки между переключениями яркости при длительном нажатии
-#define NO_SWITCH_TIME 3000 // таймаут в мс, после которого фонарик выключается, а не переключает яркость
-#define MAX_POWER_TIME 120 // время свечения в секундах в макисмальном режиме. После чего во избежании переграва снизится мощность. (для точного значения надо умножить на коэфициент 0.9)
-#define ONE_MS 40 // Коэффициент пересчёта частоты ШИМ в 1мс. Зависит от частоты заданной при компиляции: 9.6МГц=40, 4.8МГц=20, 1.2МГц=5
+#define NO_SWITCH_TIME 3 // таймаут в секундах, после которого фонарик выключается, а не переключает яркость
+#define MAX_POWER_TIME 120 // время свечения в секундах в макисмальном режиме. После чего во избежании переграва снизится мощность.
+#define ONE_MS 38 // Коэффициент пересчёта частоты ШИМ примерно в 1мс. Зависит от частоты заданной при компиляции: 9.6МГц=38, 4.8МГц=19, 1.2МГц=5
 #define STARTDELAY 7 // Задержка при включении и антидребезг, мс. Рекомендуется 5-10
 
 #define LED0 PB0
@@ -77,9 +77,9 @@ unsigned char countPush = 0;
 volatile unsigned char lowBattary = 0;
 
 volatile unsigned char Mode = 0;
-volatile unsigned int TimeTick = 0;
-volatile unsigned char overflow_counter = 0;
-volatile unsigned int SecondsTick = 0;
+volatile unsigned int TimeTick = 0; // накопление отсчёта от 0 до 999 мс
+volatile unsigned char overflow_counter = 0; // накопление отсчёта для определения одной мс
+volatile unsigned int SecondsTick = 0; // накопление времени в секундах
 
 volatile unsigned int  ACP_Schetchik = 0;
 volatile unsigned long ACP_Summa = 0;
@@ -131,11 +131,12 @@ ISR(TIM0_OVF_vect) {
   if ( overflow_counter++ >= ONE_MS ) {
     overflow_counter = 0;
     TimeTick++;
-    if ( TimeTick == NO_SWITCH_TIME ) {  // программа подсчета времени после включения,  
-      Mode = 1;                        // после которого мощность не переключаем а засыпаем
-    }
-    if ( (TimeTick & 1023) == 0 ) {  // примерный расчёт секунд. Но реально промежутки немного больше для упрощения расчёта и экономии памяти 
+    if ( TimeTick >= 1000 ) {
+      TimeTick = 0;
       SecondsTick++;
+      if ( SecondsTick == NO_SWITCH_TIME ) {  // программа подсчета времени после включения,  
+        Mode = 1;                        // после которого мощность не переключаем а засыпаем
+      }
       if ( SecondsTick == MAX_POWER_TIME && pwmIndex == sizeof(shiftPWM)-1 ) {
         pwmIndex--; // уменьшить яркость на одну ступень
       }
